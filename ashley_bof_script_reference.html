@@ -1,0 +1,226 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.header { padding: 1.5rem 0 1rem; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.5rem; }
+.header h1 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.header p { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab { padding: 6px 14px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); font-size: 13px; cursor: pointer; background: transparent; color: var(--color-text-secondary); transition: all 0.15s; }
+.tab:hover { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.tab.active { background: var(--color-background-primary); border-color: var(--color-border-primary); color: var(--color-text-primary); font-weight: 500; }
+
+.search-wrap { margin-bottom: 1.25rem; position: relative; }
+.search-wrap input { width: 100%; padding: 8px 12px 8px 36px; font-size: 14px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); color: var(--color-text-primary); }
+.search-wrap i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); font-size: 16px; }
+
+.script-grid { display: flex; flex-direction: column; gap: 12px; }
+.script-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.script-card:hover { border-color: var(--color-border-secondary); }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.script-num { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.05em; text-transform: uppercase; }
+.script-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); color: var(--color-text-secondary); background: var(--color-background-secondary); white-space: nowrap; }
+.badge.pink { background: #FBEAF0; color: #72243E; border-color: #ED93B1; }
+.badge.teal { background: #E1F5EE; color: #085041; border-color: #5DCAA5; }
+.badge.amber { background: #FAEEDA; color: #633806; border-color: #EF9F27; }
+.badge.purple { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; }
+
+.script-body { font-size: 14px; line-height: 1.7; color: var(--color-text-primary); background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; margin-bottom: 10px; }
+.script-body.collapsed { display: none; }
+
+.card-footer { display: flex; align-items: center; justify-content: space-between; }
+.category-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.cat-tag { font-size: 11px; padding: 2px 7px; border-radius: var(--border-radius-md); background: var(--color-background-tertiary); color: var(--color-text-tertiary); border: 0.5px solid var(--color-border-tertiary); }
+.card-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.btn { padding: 5px 12px; border-radius: var(--border-radius-md); font-size: 12px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); display: flex; align-items: center; gap: 4px; transition: all 0.15s; }
+.btn:hover { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.btn.copied { color: #0F6E56; border-color: #5DCAA5; }
+
+.toggle-btn { font-size: 12px; color: var(--color-text-tertiary); cursor: pointer; background: none; border: none; padding: 0; display: flex; align-items: center; gap: 4px; }
+.toggle-btn:hover { color: var(--color-text-primary); }
+
+.caption-grid { display: flex; flex-direction: column; gap: 12px; }
+.caption-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.caption-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.caption-body { font-size: 13px; line-height: 1.7; color: var(--color-text-primary); background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; margin-bottom: 10px; white-space: pre-wrap; word-break: break-word; }
+.caption-footer { display: flex; justify-content: flex-end; }
+
+.cheatsheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.cheat-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+.cheat-cat { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.cheat-nums { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+.empty { text-align: center; padding: 2rem; color: var(--color-text-tertiary); font-size: 14px; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+</style>
+
+<h2 class="sr-only">Ashley Wines BOF Script Reference — 16 scripts, captions, and category cheat sheet</h2>
+
+<div class="header">
+  <h1>BOF script vault</h1>
+  <p>16 scripts + captions + category guide. Click any script to expand, then copy.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('scripts')">Scripts</button>
+  <button class="tab" onclick="switchTab('captions')">Captions</button>
+  <button class="tab" onclick="switchTab('cheatsheet')">Category guide</button>
+</div>
+
+<div id="panel-scripts" class="panel active">
+  <div class="search-wrap">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input type="text" placeholder="Search scripts..." oninput="filterScripts(this.value)" id="script-search">
+  </div>
+  <div class="script-grid" id="script-grid"></div>
+</div>
+
+<div id="panel-captions" class="panel">
+  <div class="caption-grid" id="caption-grid"></div>
+</div>
+
+<div id="panel-cheatsheet" class="panel">
+  <div class="cheatsheet" id="cheatsheet-grid"></div>
+</div>
+
+<script>
+const scripts = [
+  { num: 1, title: "The bundle lock-in", time: "~20 sec", angle: "bundle", categories: ["all products"], body: `"Do not buy [product] unless you're getting it in the bundle deal right here on TikTok Shop. I almost bought it somewhere else and I would have paid so much more and missed out on everything that comes with it. The bundle is genuinely the move — click the link, check what's included, and thank me later."` },
+  { num: 2, title: "The price check panic", time: "~20 sec", angle: "price", categories: ["supplements", "hair tools", "skin & beauty", "shoes"], body: `"You are going to be so upset if you miss this because I have never seen [product] at this price. I don't know if it's a limited thing or if it's going back up but I am not taking that chance. Click through and check what it's sitting at right now because if the deal is still live when you're watching this, you need to grab it."` },
+  { num: 3, title: "The urgency push", time: "~25 sec", angle: "urgency", categories: ["all products"], body: `"Okay I need you to stop scrolling for two seconds because if you've been looking at [product] — now is literally the time. I cannot tell you this price is going to be here tomorrow, I genuinely don't know. What I do know is I got mine and I am not mad about it at all. Check the listing, see if there's a coupon stacked on top, and just get it done."` },
+  { num: 4, title: "The fake-out return", time: "~30 sec", angle: "twist", categories: ["supplements", "skin & beauty", "makeup", "hair tools"], body: `"This is exactly why you have to read the reviews on TikTok Shop before you buy anything — because now I have to return mine. And it's not because of [KSP 1], it's not because of [KSP 2], it's not because of [KSP 3]. It's because I paid full price and completely missed the deal that was sitting right there. Do not be me. Click the link, check the price, check for coupons, and actually read the reviews first."` },
+  { num: 5, title: "The obvious choice close", time: "~25 sec", angle: "social proof", categories: ["all products"], body: `"I don't say this about everything but you would genuinely be leaving money on the table if you skipped [product] right now. The reviews are there, the deal is there, and there's a reason this keeps selling out. I linked it directly — go check what it's at, see if there's anything stacked on it, and just make the call. You already know you want it."` },
+  { num: 6, title: "The regret warning", time: "~25 sec", angle: "FOMO", categories: ["clothing", "shoes", "fragrance", "jewelry"], body: `"I am going to need you to not be the person who sees this video, keeps scrolling, and then comes back two weeks from now upset that the price changed. I've done it, it's not fun. [Product] is sitting at something right now that I honestly didn't expect and I linked it directly. Go check what it's at, see if there's a coupon on the listing, and just grab it while you're thinking about it."` },
+  { num: 7, title: "The 'I did the math' close", time: "~25 sec", angle: "logic", categories: ["supplements", "hair tools", "home products"], body: `"Okay so I actually looked this up because I wanted to make sure I wasn't just being impulsive — and [product] on TikTok Shop is genuinely the best place to get it right now. Like I checked, the math is mathing. Click the link, look at the price, check if there's anything stacked on top of it, and tell me I'm wrong. You won't."` },
+  { num: 8, title: "The quiet flex", time: "~20 sec", angle: "low-key", categories: ["fragrance", "jewelry", "skin & beauty"], body: `"Not going to make a huge deal out of this but [product] is linked and the price right now is not normal. I don't know how long it stays like that — could be today, could be longer, I genuinely have no idea. All I know is I got mine and I'm not stressed about it. Check the listing, see what's on there, and decide for yourself."` },
+  { num: 9, title: "The repurchase signal", time: "~25 sec", angle: "trust", categories: ["supplements", "skin & beauty", "snacks", "hair products"], body: `"The fact that I am already on my second [product] should tell you everything you need to know. I don't repurchase things just to repurchase them — if it's in my cart again it earned it. This is linked on TikTok Shop right now and the price is worth checking because I don't think it's going to stay like this. Go look at the listing, see what's on there, and grab it before I do."` },
+  { num: 10, title: "The 'I didn't think I needed this' convert", time: "~30 sec", angle: "surprise", categories: ["makeup", "hair tools", "snacks", "home products"], body: `"I genuinely did not think I needed another [product category] and then I tried [product] and now I completely understand the hype. Like this is the thing people are talking about and they're right. It's linked directly, go check the price, there might be a coupon sitting on the listing too. Don't sleep on it the way I almost did."` },
+  { num: 11, title: "The gift angle", time: "~25 sec", angle: "gifting", categories: ["fragrance", "jewelry", "accessories", "skin & beauty"], body: `"If you have been trying to figure out what to get someone — or honestly what to get yourself — [product] is the answer and I'm not just saying that. It looks expensive, it feels expensive, and the price on TikTok Shop right now does not match either of those things. Check the listing, see what it's at, and honestly just get two."` },
+  { num: 12, title: "The routine lock-in", time: "~25 sec", angle: "trust", categories: ["supplements", "skin & beauty", "hair products", "makeup"], body: `"[Product] has officially made it into my actual rotation which means it passed the test. I don't keep things around that don't work and this one earned its spot. It's linked on TikTok Shop — go check what the price is sitting at right now because I think there might be something extra on the listing and you don't want to miss that."` },
+  { num: 13, title: "The comparison closer", time: "~30 sec", angle: "authority", categories: ["makeup", "fragrance", "supplements", "hair products"], body: `"I have tried so many [product category] and I keep coming back to this one. Not because I haven't had options — I have — but because [product] just does something the others don't. I linked it on TikTok Shop, the price is genuinely worth checking right now, and if there's a coupon stacked on top of it when you get there you're welcome in advance."` },
+  { num: 14, title: "The honest sell", time: "~25 sec", angle: "authentic", categories: ["supplements", "skin & beauty", "snacks", "home products"], body: `"I'm not going to oversell this but [product] is genuinely good and the price on TikTok Shop right now makes it a really easy yes. I've been using it, I like it, and I wouldn't be putting it on here if I didn't. Click through, check the listing, see what's there — and if the deal is still live when you're watching this just get it done."` },
+  { num: 15, title: "The 'saw it everywhere, finally tried it' hook", time: "~30 sec", angle: "viral", categories: ["makeup", "hair tools", "snacks", "shoes"], body: `"I kept seeing [product] everywhere and I honestly ignored it for way longer than I should have. Finally tried it and I get it now — I completely get it. It's linked on TikTok Shop and the price right now is part of why I'm making this video. Go check what it's sitting at, look for a coupon on the listing, and just trust the process on this one."` },
+  { num: 16, title: "The upgrade frame", time: "~25 sec", angle: "upgrade", categories: ["clothing", "shoes", "fragrance", "jewelry", "skin & beauty"], body: `"If you are still using [generic/drugstore/old version] and you haven't tried [product] yet — this is your sign to upgrade. The difference is noticeable and the price on TikTok Shop right now makes the switch actually make sense. I linked it directly, go check what's on the listing, and do something nice for yourself."` }
+];
+
+const angleBadge = { bundle:"teal", price:"amber", urgency:"amber", twist:"pink", "social proof":"teal", FOMO:"pink", logic:"purple", "low-key":"teal", trust:"teal", surprise:"amber", gifting:"pink", authority:"purple", authentic:"teal", viral:"pink", upgrade:"purple" };
+
+const captions = [
+  { title: "Bundle deal caption", angle: "bundle", body: `Just found out you can get [product] in a bundle on TikTok Shop and I honestly should have done this from the start. Way better value than buying solo. Linked it for you — check the listing and see what's stacked on it.\n\n#tiktokshopcreatorpicks #ttsbeautybesties #tiktokshopstockup #tiktokshopdeals #dealsforyoudays\n\n*Final Price / Shipping / Coupons / Discounts may differ based on your TikTok account, available coupons, and current promotions. Always refer to the product listing for up-to-date offers. You may see a different price at checkout.` },
+  { title: "Price check / urgency caption", angle: "price", body: `I don't know how long [product] stays at this price on TikTok Shop but I'm not waiting around to find out. Linked directly — go check what it's at and look for anything stacked on the listing.\n\n#tiktokshopcreatorpicks #ttsbeautybesties #tiktokshopstockup #tiktokshopdeals #dealsforyoudays\n\n*Final Price / Shipping / Coupons / Discounts may differ based on your TikTok account, available coupons, and current promotions. Always refer to the product listing for up-to-date offers. You may see a different price at checkout.` },
+  { title: "Fake-out return caption", angle: "twist", body: `Not returning it because it's bad — returning it because I paid full price like a fool and missed the deal that was sitting right there on TikTok Shop. Read the reviews. Check the listing. Don't be me.\n\n#tiktokshopcreatorpicks #ttsbeautybesties #tiktokshopstockup #tiktokshopdeals #dealsforyoudays\n\n*Final Price / Shipping / Coupons / Discounts may differ based on your TikTok account, available coupons, and current promotions. Always refer to the product listing for up-to-date offers. You may see a different price at checkout.` },
+  { title: "Repurchase / routine caption", angle: "trust", body: `Already on my second [product] and that's really all I need to say. Linked on TikTok Shop — check the price and see if there's a coupon on the listing because that's the move right now.\n\n#tiktokshopcreatorpicks #ttsbeautybesties #tiktokshopstockup #tiktokshopdeals #dealsforyoudays\n\n*Final Price / Shipping / Coupons / Discounts may differ based on your TikTok account, available coupons, and current promotions. Always refer to the product listing for up-to-date offers. You may see a different price at checkout.` },
+  { title: "Gift angle caption", angle: "gifting", body: `This is your sign to get yourself something nice. [Product] looks and feels way more expensive than what it's sitting at on TikTok Shop right now. Linked — go check the listing.\n\n#tiktokshopcreatorpicks #ttsbeautybesties #tiktokshopstockup #tiktokshopdeals #dealsforyoudays\n\n*Final Price / Shipping / Coupons / Discounts may differ based on your TikTok account, available coupons, and current promotions. Always refer to the product listing for up-to-date offers. You may see a different price at checkout.` },
+  { title: "Upgrade frame caption", angle: "upgrade", body: `If you've been thinking about upgrading your [product category] this is the one and the price on TikTok Shop right now makes it actually make sense. Linked directly — check the listing and do something nice for yourself.\n\n#tiktokshopcreatorpicks #ttsbeautybesties #tiktokshopstockup #tiktokshopdeals #dealsforyoudays\n\n*Final Price / Shipping / Coupons / Discounts may differ based on your TikTok account, available coupons, and current promotions. Always refer to the product listing for up-to-date offers. You may see a different price at checkout.` },
+  { title: "Honest sell caption", angle: "authentic", body: `Not hyping this up more than it needs to be — [product] is just genuinely good and the price on TikTok Shop right now makes it an easy yes. Linked. Go check.\n\n#tiktokshopcreatorpicks #ttsbeautybesties #tiktokshopstockup #tiktokshopdeals #dealsforyoudays\n\n*Final Price / Shipping / Coupons / Discounts may differ based on your TikTok account, available coupons, and current promotions. Always refer to the product listing for up-to-date offers. You may see a different price at checkout.` },
+  { title: "Viral / saw it everywhere caption", angle: "viral", body: `I ignored [product] for so long and I was so wrong. Finally tried it and now I get why everyone's talking about it. Linked on TikTok Shop — check the price and see what's on the listing.\n\n#tiktokshopcreatorpicks #ttsbeautybesties #tiktokshopstockup #tiktokshopdeals #dealsforyoudays\n\n*Final Price / Shipping / Coupons / Discounts may differ based on your TikTok account, available coupons, and current promotions. Always refer to the product listing for up-to-date offers. You may see a different price at checkout.` }
+];
+
+const cheatsheet = [
+  { cat: "Supplements & skincare", nums: "9, 12, 14", note: "Repurchase + routine framing builds trust fast" },
+  { cat: "Fragrance & jewelry", nums: "8, 11, 16", note: "Gift angle + quiet flex + upgrade frame for high perceived value" },
+  { cat: "Hair tools & makeup", nums: "10, 13, 15", note: "Comparison + saw it everywhere + didn't think I needed it" },
+  { cat: "Snacks & home products", nums: "10, 14, 15", note: "Low-pressure impulse angles — honest and relatable" },
+  { cat: "Shoes & clothing", nums: "6, 11, 16", note: "Regret warning + gift angle + upgrade frame" },
+  { cat: "Any product with a bundle", nums: "1, 3, 5", note: "Always lead with bundle framing — anchors higher value" },
+  { cat: "Trending / viral products", nums: "15, 5, 2", note: "Social proof + saw it everywhere + price check panic" },
+  { cat: "High ticket items", nums: "7, 8, 16", note: "Math close + quiet flex + upgrade frame" }
+];
+
+function renderScripts(data) {
+  const grid = document.getElementById('script-grid');
+  if (!data.length) { grid.innerHTML = '<div class="empty">No scripts match that search.</div>'; return; }
+  grid.innerHTML = data.map(s => {
+    const bc = angleBadge[s.angle] || '';
+    return `<div class="script-card">
+      <div class="card-header">
+        <div>
+          <div class="script-num">Script ${s.num} · ${s.time}</div>
+          <div class="script-title">${s.title}</div>
+        </div>
+        <span class="badge ${bc}">${s.angle}</span>
+      </div>
+      <div class="script-body collapsed" id="body-${s.num}">${s.body}</div>
+      <div class="card-footer">
+        <div class="category-tags">${s.categories.map(c => `<span class="cat-tag">${c}</span>`).join('')}</div>
+        <div class="card-actions">
+          <button class="btn" onclick="toggleScript(${s.num})"><i class="ti ti-eye" aria-hidden="true"></i><span id="toggle-label-${s.num}">Show</span></button>
+          <button class="btn" id="copy-btn-${s.num}" onclick="copyScript(${s.num})"><i class="ti ti-copy" aria-hidden="true"></i>Copy</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleScript(num) {
+  const body = document.getElementById('body-' + num);
+  const label = document.getElementById('toggle-label-' + num);
+  const collapsed = body.classList.toggle('collapsed');
+  label.textContent = collapsed ? 'Show' : 'Hide';
+}
+
+function copyScript(num) {
+  const s = scripts.find(x => x.num === num);
+  if (!s) return;
+  navigator.clipboard.writeText(s.body.replace(/"/g, '')).then(() => {
+    const btn = document.getElementById('copy-btn-' + num);
+    btn.classList.add('copied');
+    btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i>Copied';
+    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '<i class="ti ti-copy" aria-hidden="true"></i>Copy'; }, 2000);
+  });
+}
+
+function filterScripts(val) {
+  const q = val.toLowerCase();
+  renderScripts(q ? scripts.filter(s => s.title.toLowerCase().includes(q) || s.angle.toLowerCase().includes(q) || s.categories.some(c => c.toLowerCase().includes(q)) || s.body.toLowerCase().includes(q)) : scripts);
+}
+
+function renderCaptions() {
+  const grid = document.getElementById('caption-grid');
+  grid.innerHTML = captions.map((c, i) => {
+    const bc = angleBadge[c.angle] || '';
+    return `<div class="caption-card">
+      <div class="caption-title"><span>${c.title}</span><span class="badge ${bc}">${c.angle}</span></div>
+      <div class="caption-body">${c.body}</div>
+      <div class="caption-footer">
+        <button class="btn" id="cap-btn-${i}" onclick="copyCaption(${i})"><i class="ti ti-copy" aria-hidden="true"></i>Copy caption</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function copyCaption(i) {
+  navigator.clipboard.writeText(captions[i].body).then(() => {
+    const btn = document.getElementById('cap-btn-' + i);
+    btn.classList.add('copied');
+    btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i>Copied';
+    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '<i class="ti ti-copy" aria-hidden="true"></i>Copy caption'; }, 2000);
+  });
+}
+
+function renderCheatsheet() {
+  document.getElementById('cheatsheet-grid').innerHTML = cheatsheet.map(c => `
+    <div class="cheat-card">
+      <div class="cheat-cat">${c.cat}</div>
+      <div class="cheat-nums" style="font-weight:500; color: var(--color-text-primary); margin-bottom:4px;">Scripts ${c.nums}</div>
+      <div class="cheat-nums">${c.note}</div>
+    </div>`).join('');
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+}
+
+renderScripts(scripts);
+renderCaptions();
+renderCheatsheet();
+</script>
